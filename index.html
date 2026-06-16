@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#bef264" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Money Bro" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Money Bro</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background:
+          radial-gradient(circle at 18% 0%, rgba(190, 242, 100, 0.55), transparent 34%),
+          radial-gradient(circle at 100% 12%, rgba(132, 204, 22, 0.24), transparent 28%),
+          linear-gradient(180deg, #fbfff8 0%, #efffe9 100%);
+        color: #18181b;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .app {
+        width: 100%;
+        max-width: 480px;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 16px 16px 32px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 26px;
+        line-height: 1.1;
+        font-weight: 950;
+      }
+
+      .subtitle {
+        margin-top: 4px;
+        color: #71717a;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .logo,
+      .back {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border: 2px solid #18181b;
+        border-radius: 18px;
+        background: #bef264;
+        color: #18181b;
+        box-shadow: 6px 6px 0 #18181b;
+        flex: 0 0 auto;
+      }
+
+      .back {
+        width: 44px;
+        height: 44px;
+        background: #fff;
+        box-shadow: 0 14px 40px rgba(24, 24, 27, 0.08);
+      }
+
+      .stack {
+        display: grid;
+        gap: 16px;
+      }
+
+      .hero {
+        border: 2px solid #18181b;
+        border-radius: 30px;
+        background: #bef264;
+        padding: 22px;
+        box-shadow: 6px 6px 0 #18181b;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 2px solid #18181b;
+        border-radius: 999px;
+        background: #fff;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 950;
+        text-transform: uppercase;
+      }
+
+      .balance {
+        margin-top: 38px;
+        font-size: 52px;
+        line-height: 1;
+        font-weight: 950;
+      }
+
+      .hero-copy {
+        margin-top: 14px;
+        max-width: 330px;
+        color: #3f3f46;
+        font-size: 15px;
+        line-height: 1.55;
+        font-weight: 750;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .card,
+      .form-card {
+        border: 2px solid #18181b;
+        border-radius: 24px;
+        background: #fff;
+        padding: 16px;
+        box-shadow: 0 14px 40px rgba(24, 24, 27, 0.08);
+      }
+
+      .form-card {
+        border-radius: 28px;
+        padding: 20px;
+        box-shadow: 6px 6px 0 #18181b;
+      }
+
+      .metric-icon,
+      .action-icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 16px;
+        background: #d9f99d;
+        color: #3f6212;
+        font-size: 22px;
+      }
+
+      .metric-label {
+        margin-top: 18px;
+        color: #71717a;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .metric-value {
+        margin-top: 6px;
+        font-size: 21px;
+        font-weight: 950;
+      }
+
+      .progress {
+        height: 16px;
+        border: 2px solid #18181b;
+        border-radius: 999px;
+        overflow: hidden;
+        background: #f4f4f5;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: #a3e635;
+        border-radius: 999px;
+      }
+
+      .muted-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 8px;
+        color: #71717a;
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .goal-empty {
+        width: 100%;
+        text-align: left;
+        border: 2px dashed #84cc16;
+        border-radius: 24px;
+        background: #fff;
+        padding: 16px;
+        box-shadow: 0 14px 40px rgba(24, 24, 27, 0.08);
+      }
+
+      .goal-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #4d7c0f;
+        font-size: 18px;
+        font-weight: 950;
+      }
+
+      .goal-copy {
+        margin-top: 10px;
+        color: #52525b;
+        font-size: 14px;
+        line-height: 1.55;
+        font-weight: 750;
+      }
+
+      .action {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 88px;
+        border: 2px solid #18181b;
+        border-radius: 22px;
+        background: #fff;
+        padding: 12px;
+        text-align: left;
+        color: #18181b;
+        font-size: 15px;
+        font-weight: 950;
+        box-shadow: 0 14px 40px rgba(24, 24, 27, 0.08);
+      }
+
+      .chat-entry {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        width: 100%;
+        border: 2px solid #18181b;
+        border-radius: 24px;
+        background: #18181b;
+        padding: 16px;
+        text-align: left;
+        color: #fff;
+        box-shadow: 6px 6px 0 #18181b;
+      }
+
+      .chat-entry strong {
+        display: block;
+        font-size: 18px;
+        font-weight: 950;
+      }
+
+      .chat-entry span {
+        display: block;
+        margin-top: 3px;
+        color: #d9f99d;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .chat-badge {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 18px;
+        background: #bef264;
+        color: #18181b;
+        font-size: 23px;
+        flex: 0 0 auto;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .section-title strong {
+        display: block;
+        font-size: 19px;
+        font-weight: 950;
+      }
+
+      .section-title span {
+        display: block;
+        color: #71717a;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .history-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .history-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid #f4f4f5;
+        border-radius: 20px;
+        background: #fafafa;
+        padding: 12px;
+      }
+
+      .history-name {
+        font-size: 14px;
+        font-weight: 950;
+      }
+
+      .history-meta {
+        margin-top: 3px;
+        color: #a1a1aa;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .amount-income {
+        color: #4d7c0f;
+      }
+
+      .amount-expense {
+        color: #dc2626;
+      }
+
+      .form-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+
+      .form-head h2 {
+        font-size: 21px;
+        font-weight: 950;
+      }
+
+      .form-head p {
+        margin-top: 3px;
+        color: #71717a;
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .field {
+        width: 100%;
+        height: 62px;
+        border: 2px solid #e4e4e7;
+        border-radius: 20px;
+        background: #fff;
+        padding: 0 15px;
+        color: #18181b;
+        outline: none;
+        font-size: 16px;
+        font-weight: 750;
+      }
+
+      .field:focus {
+        border-color: #18181b;
+        box-shadow: 0 0 0 4px rgba(190, 242, 100, 0.42);
+      }
+
+      .money-wrap {
+        position: relative;
+      }
+
+      .money-wrap .field {
+        padding-right: 48px;
+        font-size: 25px;
+        font-weight: 950;
+      }
+
+      .currency {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        color: #a1a1aa;
+        font-size: 20px;
+        font-weight: 950;
+      }
+
+      .form-stack {
+        display: grid;
+        gap: 14px;
+      }
+
+      .submit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        height: 56px;
+        border: 2px solid #18181b;
+        border-radius: 20px;
+        background: #bef264;
+        color: #18181b;
+        font-size: 16px;
+        font-weight: 950;
+        box-shadow: 0 14px 40px rgba(24, 24, 27, 0.08);
+      }
+
+      .categories {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .category {
+        min-height: 46px;
+        border: 2px solid #e4e4e7;
+        border-radius: 18px;
+        background: #fff;
+        color: #52525b;
+        font-size: 14px;
+        font-weight: 950;
+      }
+
+      .category.active {
+        border-color: #18181b;
+        background: #fee2e2;
+        color: #dc2626;
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 2px solid #e4e4e7;
+        border-radius: 20px;
+        background: #fff;
+        padding: 16px;
+        font-size: 14px;
+        font-weight: 950;
+      }
+
+      .checkbox-row input {
+        width: 20px;
+        height: 20px;
+        accent-color: #a3e635;
+      }
+
+      .advice,
+      .reaction {
+        margin-top: 16px;
+        border: 2px solid #84cc16;
+        border-radius: 22px;
+        background: #ecfccb;
+        padding: 16px;
+        color: #3f6212;
+      }
+
+      .advice.warning,
+      .reaction.warning {
+        border-color: #eab308;
+        background: #fef9c3;
+        color: #854d0e;
+      }
+
+      .advice.danger,
+      .reaction.danger {
+        border-color: #f87171;
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+
+      .advice-title,
+      .reaction-title {
+        font-size: 23px;
+        font-weight: 950;
+      }
+
+      .advice-text,
+      .reaction-text {
+        margin-top: 8px;
+        font-size: 14px;
+        line-height: 1.55;
+        font-weight: 750;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .mini {
+        min-width: 0;
+        border-radius: 16px;
+        background: #fafafa;
+        padding: 11px 8px;
+        text-align: center;
+      }
+
+      .mini-label {
+        color: #a1a1aa;
+        font-size: 10px;
+        font-weight: 950;
+        text-transform: uppercase;
+      }
+
+      .mini-value {
+        margin-top: 4px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13px;
+        font-weight: 950;
+      }
+
+      .chat-box {
+        display: flex;
+        min-height: calc(100vh - 110px);
+        flex-direction: column;
+        border: 2px solid #18181b;
+        border-radius: 28px;
+        background: #fff;
+        padding: 16px;
+        box-shadow: 6px 6px 0 #18181b;
+      }
+
+      .messages {
+        display: grid;
+        align-content: start;
+        gap: 10px;
+        min-height: 0;
+        flex: 1;
+        overflow-y: auto;
+      }
+
+      .bubble {
+        max-width: 84%;
+        border: 2px solid #e4e4e7;
+        border-radius: 22px;
+        background: #fafafa;
+        padding: 12px 14px;
+        color: #3f3f46;
+        font-size: 14px;
+        line-height: 1.5;
+        font-weight: 750;
+      }
+
+      .bubble.user {
+        justify-self: end;
+        border-color: #18181b;
+        background: #bef264;
+        color: #18181b;
+      }
+
+      .chat-form {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .chat-form .field {
+        min-width: 0;
+        height: 56px;
+      }
+
+      .send {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border: 2px solid #18181b;
+        border-radius: 20px;
+        background: #bef264;
+        font-size: 20px;
+        flex: 0 0 auto;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="header-left">
+          <button id="backButton" class="back hidden" type="button" aria-label="Назад">‹</button>
+          <div>
+            <h1 id="screenTitle">Money Bro</h1>
+            <p class="subtitle">финансовый бро, но в ярком костюме</p>
+          </div>
+        </div>
+        <div class="logo" aria-hidden="true">💳</div>
+      </header>
+
+      <section id="dashboard" class="screen stack"></section>
+      <section id="income" class="screen hidden"></section>
+      <section id="expense" class="screen hidden"></section>
+      <section id="purchase" class="screen hidden"></section>
+      <section id="goal" class="screen hidden"></section>
+      <section id="chat" class="screen hidden"></section>
+    </main>
+
+    <script>
+      const debt = 120000;
+      const categories = ['еда', 'транспорт', 'девушка', 'техника', 'развлечения', 'учеба', 'другое'];
+      const state = {
+        screen: 'dashboard',
+        selectedCategory: 'еда',
+        chat: [
+          {
+            role: 'bro',
+            text: 'Я локальный ИИ-бро. Спрашивай про долг, цель, покупку, расходы или баланс.'
+          }
+        ],
+        data: loadData()
+      };
+
+      const screens = ['dashboard', 'income', 'expense', 'purchase', 'goal', 'chat'];
+      const titles = {
+        dashboard: 'Money Bro',
+        income: 'Заработал за день',
+        expense: 'Расход',
+        purchase: 'Хочу купить',
+        goal: 'Цель',
+        chat: 'ИИ-чат'
+      };
+
+      document.getElementById('backButton').addEventListener('click', () => navigate('dashboard'));
+      render();
+
+      function loadData() {
+        const fallback = { transactions: [], goal: null };
+        try {
+          return JSON.parse(localStorage.getItem('moneyBroData')) || fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveData() {
+        localStorage.setItem('moneyBroData', JSON.stringify(state.data));
+      }
+
+      function navigate(screen) {
+        state.screen = screen;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function summary() {
+        const nowMonth = new Date().toISOString().slice(0, 7);
+        const today = new Date().toISOString().slice(0, 10);
+        const totalIncome = sumTransactions((item) => item.type === 'income');
+        const totalExpense = sumTransactions((item) => item.type === 'expense');
+        const monthlyIncome = sumTransactions((item) => item.type === 'income' && item.date.slice(0, 7) === nowMonth);
+        const monthlyExpense = sumTransactions((item) => item.type === 'expense' && item.date.slice(0, 7) === nowMonth);
+        const todayIncome = sumTransactions((item) => item.type === 'income' && item.date.slice(0, 10) === today);
+        const balance = totalIncome - totalExpense;
+        const remainingDebt = Math.max(0, debt - Math.max(balance, 0));
+        const debtProgress = clamp(Math.round((Math.max(balance, 0) / debt) * 100), 0, 100);
+
+        return {
+          balance,
+          monthlyIncome,
+          monthlyExpense,
+          todayIncome,
+          remainingDebt,
+          debtProgress,
+          goal: computedGoal(todayIncome)
+        };
+      }
+
+      function computedGoal(todayIncome) {
+        const goal = state.data.goal;
+        if (!goal) return null;
+
+        const earned = sumTransactions((item) => item.type === 'income' && item.date >= goal.createdAt);
+        const daysLeft = daysBetween(new Date(), new Date(goal.deadline + 'T23:59:59'));
+        const remaining = Math.max(0, goal.targetAmount - earned);
+        const progress = clamp(Math.round((earned / goal.targetAmount) * 100), 0, 100);
+        const dailyTarget = daysLeft > 0 ? Math.ceil(remaining / daysLeft) : remaining;
+
+        return {
+          ...goal,
+          earned,
+          todayIncome,
+          daysLeft,
+          remaining,
+          progress,
+          dailyTarget,
+          reaction: goalReaction({ todayIncome, dailyTarget, progress, daysLeft })
+        };
+      }
+
+      function sumTransactions(predicate) {
+        return state.data.transactions.filter(predicate).reduce((total, item) => total + Number(item.amount), 0);
+      }
+
+      function render() {
+        screens.forEach((name) => {
+          document.getElementById(name).classList.toggle('hidden', state.screen !== name);
+        });
+        document.getElementById('screenTitle').textContent = titles[state.screen];
+        document.getElementById('backButton').classList.toggle('hidden', state.screen === 'dashboard');
+
+        renderDashboard();
+        renderIncome();
+        renderExpense();
+        renderPurchase();
+        renderGoal();
+        renderChat();
+      }
+
+      function renderDashboard() {
+        const s = summary();
+        const goal = s.goal;
+        const latest = [...state.data.transactions].sort((a, b) => b.id - a.id).slice(0, 8);
+
+        document.getElementById('dashboard').innerHTML = `
+          <section class="hero">
+            <span class="pill">текущий баланс</span>
+            <p class="balance">${money(s.balance)}</p>
+            <p class="hero-copy">Деньги под контролем. Заработок записывай каждый день, а Money Bro посчитает темп.</p>
+          </section>
+
+          <section class="grid-2">
+            ${metric('↟', 'Доходы за месяц', money(s.monthlyIncome), 'income')}
+            ${metric('↡', 'Расходы за месяц', money(s.monthlyExpense), 'expense')}
+          </section>
+
+          ${goal ? goalCard(goal) : `
+            <button class="goal-empty" type="button" onclick="navigate('goal')">
+              <p class="goal-title">🎯 Поставь цель</p>
+              <p class="goal-copy">Например: заработать 500 000 ₸ до конца месяца. Я посчитаю дневной план и буду честно реагировать.</p>
+            </button>
+          `}
+
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <span>Долг</span>
+                <strong>${money(debt)}</strong>
+              </div>
+              <div class="metric-icon" style="background:#fde68a;color:#18181b;">🔥</div>
+            </div>
+            ${progress(s.debtProgress)}
+            <div class="muted-row">
+              <span>закрыто ${s.debtProgress}%</span>
+              <span>осталось ${money(s.remainingDebt)}</span>
+            </div>
+          </section>
+
+          <section class="grid-2">
+            ${action('💸', 'Заработал', 'income')}
+            ${action('🐷', 'Расход', 'expense')}
+            ${action('🛍️', 'Хочу купить', 'purchase')}
+            ${action('🎯', 'Цель', 'goal')}
+          </section>
+
+          <button class="chat-entry" type="button" onclick="navigate('chat')">
+            <span>
+              <strong>Спросить ИИ-бро</strong>
+              <span>покупки, долги, цель, расходы</span>
+            </span>
+            <span class="chat-badge">💬</span>
+          </button>
+
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <strong>История операций</strong>
+                <span>доходы, расходы, даты</span>
+              </div>
+              <span>☑️</span>
+            </div>
+            <div class="history-list">
+              ${latest.length ? latest.map(historyItem).join('') : `<p class="goal-copy">Пока пусто. Запиши первый заработок, и Money Bro начнет считать темп.</p>`}
+            </div>
+          </section>
+        `;
+      }
+
+      function renderIncome() {
+        const goal = summary().goal;
+        document.getElementById('income').innerHTML = `
+          <section class="form-card">
+            ${formHead('↟', 'Сколько заработал сегодня?')}
+            ${goal ? `
+              <div class="reaction">
+                <p class="reaction-title">План на день: ${money(goal.dailyTarget)}</p>
+                <p class="reaction-text">Сегодня уже записано ${money(goal.todayIncome)}. Догоняем цель без нытья.</p>
+              </div>
+            ` : ''}
+            <form class="form-stack" onsubmit="addIncome(event)">
+              ${moneyInput('incomeAmount', 'Сумма заработка')}
+              <input id="incomeDesc" class="field" placeholder="Описание: фриланс, смена, продажа..." />
+              <button class="submit" type="submit">✅ Внести заработок</button>
+            </form>
+          </section>
+        `;
+      }
+
+      function renderExpense() {
+        document.getElementById('expense').innerHTML = `
+          <section class="form-card">
+            ${formHead('↡', 'Куда ушли деньги?')}
+            <form class="form-stack" onsubmit="addExpense(event)">
+              ${moneyInput('expenseAmount', 'Сумма расхода')}
+              <div class="categories">
+                ${categories.map((category) => `<button class="category ${state.selectedCategory === category ? 'active' : ''}" type="button" onclick="selectCategory('${category}')">${category}</button>`).join('')}
+              </div>
+              <input id="expenseDesc" class="field" placeholder="Описание расхода" />
+              <button class="submit" type="submit">✅ Сохранить</button>
+            </form>
+          </section>
+        `;
+      }
+
+      function renderPurchase() {
+        const s = summary();
+        document.getElementById('purchase').innerHTML = `
+          <section class="form-card">
+            ${formHead('🛍️', 'Проверим покупку')}
+            <form class="form-stack" onsubmit="checkPurchase(event)">
+              <div class="card" style="box-shadow:none;border-color:#e4e4e7;">Сейчас на балансе <strong>${money(s.balance)}</strong></div>
+              ${moneyInput('purchaseAmount', 'Сумма покупки')}
+              <input id="purchaseName" class="field" placeholder="Название покупки" />
+              <label class="checkbox-row">
+                <input id="purchaseHelps" type="checkbox" />
+                поможет зарабатывать?
+              </label>
+              <button class="submit" type="submit">✅ Проверить</button>
+            </form>
+            <div id="purchaseResult"></div>
+          </section>
+        `;
+      }
+
+      function renderGoal() {
+        const goal = summary().goal;
+        document.getElementById('goal').innerHTML = `
+          <section class="form-card">
+            ${formHead('🎯', 'Поставь денежную цель')}
+            <form class="form-stack" onsubmit="saveGoal(event)">
+              <input id="goalTitle" class="field" placeholder="Название цели" value="${escapeAttr(goal?.title || 'Заработать деньги')}" />
+              ${moneyInput('goalAmount', 'Сколько заработать', goal?.targetAmount || '')}
+              <input id="goalDeadline" class="field" type="date" min="${new Date().toISOString().slice(0, 10)}" value="${goal?.deadline || ''}" required />
+              <button class="submit" type="submit">✅ Поставить цель</button>
+            </form>
+          </section>
+        `;
+      }
+
+      function renderChat() {
+        const s = summary();
+        document.getElementById('chat').innerHTML = `
+          <section class="chat-box">
+            <div class="mini-grid" style="margin:0 0 14px;">
+              ${mini('баланс', money(s.balance))}
+              ${mini('доход', money(s.monthlyIncome))}
+              ${mini('расход', money(s.monthlyExpense))}
+            </div>
+            <div class="messages" id="messages">
+              ${state.chat.map((item) => `<div class="bubble ${item.role === 'user' ? 'user' : ''}">${escapeHtml(item.text)}</div>`).join('')}
+            </div>
+            <form class="chat-form" onsubmit="askBro(event)">
+              <input id="chatInput" class="field" placeholder="Спроси про деньги" />
+              <button class="send" type="submit" aria-label="Отправить">➤</button>
+            </form>
+          </section>
+        `;
+      }
+
+      function metric(icon, label, value, type) {
+        return `
+          <article class="card">
+            <div class="metric-icon" style="${type === 'expense' ? 'background:#fee2e2;color:#dc2626;' : ''}">${icon}</div>
+            <p class="metric-label">${label}</p>
+            <p class="metric-value">${value}</p>
+          </article>
+        `;
+      }
+
+      function action(icon, label, screen) {
+        return `
+          <button class="action" type="button" onclick="navigate('${screen}')">
+            <span class="action-icon">${icon}</span>
+            ${label}
+          </button>
+        `;
+      }
+
+      function goalCard(goal) {
+        return `
+          <section class="card">
+            <div class="section-title">
+              <div>
+                <span>${escapeHtml(goal.title)}</span>
+                <strong>${money(goal.targetAmount)}</strong>
+              </div>
+              <button class="category" style="width:auto;padding:0 12px;background:#d9f99d;color:#3f6212;border-color:#d9f99d;" onclick="navigate('goal')">изменить</button>
+            </div>
+            ${progress(goal.progress)}
+            <div class="mini-grid">
+              ${mini('сегодня', money(goal.todayIncome))}
+              ${mini('план/день', money(goal.dailyTarget))}
+              ${mini('дней', goal.daysLeft)}
+            </div>
+            <div class="reaction ${goal.reaction.tone === 'success' ? '' : goal.reaction.tone}">
+              <p class="reaction-title">${goal.reaction.title}</p>
+              <p class="reaction-text">${goal.reaction.message}</p>
+            </div>
+          </section>
+        `;
+      }
+
+      function historyItem(item) {
+        const isIncome = item.type === 'income';
+        return `
+          <div class="history-item">
+            <div>
+              <p class="history-name">${escapeHtml(item.description || (isIncome ? 'Доход' : item.category))}</p>
+              <p class="history-meta">${formatDate(item.date)}${item.category ? ' • ' + item.category : ''}</p>
+            </div>
+            <strong class="${isIncome ? 'amount-income' : 'amount-expense'}">${isIncome ? '+' : '-'}${money(item.amount)}</strong>
+          </div>
+        `;
+      }
+
+      function formHead(icon, title) {
+        return `
+          <div class="form-head">
+            <div class="metric-icon">${icon}</div>
+            <div>
+              <h2>${title}</h2>
+              <p>цифры честно, мотивация жестко</p>
+            </div>
+          </div>
+        `;
+      }
+
+      function moneyInput(id, placeholder, value = '') {
+        return `
+          <div class="money-wrap">
+            <input id="${id}" class="field" type="number" min="1" inputmode="numeric" placeholder="${placeholder}" value="${value}" required />
+            <span class="currency">₸</span>
+          </div>
+        `;
+      }
+
+      function progress(value) {
+        return `<div class="progress"><div class="progress-fill" style="width:${value}%"></div></div>`;
+      }
+
+      function mini(label, value) {
+        return `<div class="mini"><p class="mini-label">${label}</p><p class="mini-value">${value}</p></div>`;
+      }
+
+      function addIncome(event) {
+        event.preventDefault();
+        const amount = Number(document.getElementById('incomeAmount').value);
+        const description = document.getElementById('incomeDesc').value.trim() || 'Заработок за день';
+        if (!amount) return;
+        state.data.transactions.push(transaction('income', amount, null, description));
+        saveData();
+        const goal = summary().goal;
+        alert(goal && amount >= goal.dailyTarget ? 'Красавчик, бро. План дня пробит.' : 'Записал. Если до плана не дотянул — надо еще газануть.');
+        navigate('dashboard');
+      }
+
+      function addExpense(event) {
+        event.preventDefault();
+        const amount = Number(document.getElementById('expenseAmount').value);
+        const description = document.getElementById('expenseDesc').value.trim();
+        if (!amount) return;
+        state.data.transactions.push(transaction('expense', amount, state.selectedCategory, description));
+        saveData();
+        navigate('dashboard');
+      }
+
+      function selectCategory(category) {
+        state.selectedCategory = category;
+        renderExpense();
+      }
+
+      function checkPurchase(event) {
+        event.preventDefault();
+        const amount = Number(document.getElementById('purchaseAmount').value);
+        const name = document.getElementById('purchaseName').value.trim() || 'эта покупка';
+        const helpsEarn = document.getElementById('purchaseHelps').checked;
+        const s = summary();
+        const advice = purchaseAdvice({ amount, name, helpsEarn, balance: s.balance, debtLeft: s.remainingDebt });
+        document.getElementById('purchaseResult').innerHTML = `
+          <div class="advice ${advice.tone === 'success' ? '' : advice.tone}">
+            <p class="advice-title">${advice.label}</p>
+            <p class="advice-text">${advice.message}</p>
+          </div>
+        `;
+      }
+
+      function saveGoal(event) {
+        event.preventDefault();
+        const title = document.getElementById('goalTitle').value.trim() || 'Денежная цель';
+        const targetAmount = Number(document.getElementById('goalAmount').value);
+        const deadline = document.getElementById('goalDeadline').value;
+        if (!targetAmount || !deadline) return;
+        state.data.goal = {
+          title,
+          targetAmount,
+          deadline,
+          createdAt: new Date().toISOString()
+        };
+        saveData();
+        navigate('dashboard');
+      }
+
+      function askBro(event) {
+        event.preventDefault();
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        state.chat.push({ role: 'user', text });
+        state.chat.push({ role: 'bro', text: moneyBroAnswer(text) });
+        input.value = '';
+        renderChat();
+        setTimeout(() => document.getElementById('messages')?.scrollTo(0, 99999), 0);
+      }
+
+      function transaction(type, amount, category, description) {
+        return {
+          id: Date.now(),
+          type,
+          amount: Math.round(amount),
+          category,
+          description,
+          date: new Date().toISOString()
+        };
+      }
+
+      function purchaseAdvice({ amount, name, helpsEarn, balance, debtLeft }) {
+        if (balance - amount < 10000) {
+          return {
+            tone: 'danger',
+            label: '❌ не покупай сейчас',
+            message: `Бро, после покупки "${name}" останется меньше 10 000 ₸. Сначала подушка, потом кайф.`
+          };
+        }
+        if (debtLeft > 0 && !helpsEarn) {
+          return {
+            tone: 'danger',
+            label: '❌ не покупай сейчас',
+            message: `Есть долг, а "${name}" не помогает зарабатывать. Лучше кинь деньги в закрытие долга.`
+          };
+        }
+        if (amount > balance * 0.3) {
+          return {
+            tone: 'warning',
+            label: '⚠️ лучше подождать',
+            message: helpsEarn
+              ? `"${name}" может помочь заработать, но это больше 30% баланса. Проверь окупаемость.`
+              : `"${name}" съедает больше 30% баланса. Бро-режим: подождать и накопить.`
+          };
+        }
+        return {
+          tone: 'success',
+          label: '✅ можно',
+          message: helpsEarn ? `"${name}" выглядит как инвестиция в доход.` : `Баланс выдерживает "${name}". Покупай без чувства вины.`
+        };
+      }
+
+      function moneyBroAnswer(message) {
+        const text = message.toLowerCase();
+        const s = summary();
+        if (text.includes('долг') || text.includes('кредит')) {
+          return `Долг сейчас ${money(s.remainingDebt)}. Мой совет: 60-70% свободных денег кидай в закрытие, но оставь минимум 10 000 ₸ подушки.`;
+        }
+        if (text.includes('цель') || text.includes('заработ')) {
+          if (!s.goal) return 'Поставь цель: сумма + дедлайн. Тогда я буду считать дневной план и честно давать пинки.';
+          return `Цель: ${s.goal.title}. Осталось ${money(s.goal.remaining)} за ${s.goal.daysLeft} дн. Дневной план: ${money(s.goal.dailyTarget)}. ${s.goal.reaction.message}`;
+        }
+        if (text.includes('куп') || text.includes('можно')) {
+          return 'Перед покупкой проверь: помогает зарабатывать? Не больше 30% баланса? После нее остается 10 000 ₸? Если нет — не геройствуй.';
+        }
+        if (text.includes('расход') || text.includes('эконом')) {
+          return `Расходы за месяц: ${money(s.monthlyExpense)}. Выбери одну категорию и режь ее на 20%. Точечный удар сильнее паники.`;
+        }
+        return `Баланс сейчас ${money(s.balance)}. Доходы месяца: ${money(s.monthlyIncome)}, расходы: ${money(s.monthlyExpense)}. Деньги любят учет, бро.`;
+      }
+
+      function goalReaction({ todayIncome, dailyTarget, progress, daysLeft }) {
+        if (progress >= 100) return { tone: 'success', title: 'Цель закрыта, бро', message: 'Красавчик. Это дисциплина дала сдачи.' };
+        if (daysLeft === 0) return { tone: 'danger', title: 'Дедлайн сегодня', message: 'Бро, время вышло. Либо срочный рывок, либо новая цель.' };
+        if (todayIncome >= dailyTarget) return { tone: 'success', title: 'Сегодня красавчик', message: `План дня закрыт: ${money(todayIncome)} из ${money(dailyTarget)}.` };
+        if (todayIncome > 0) return { tone: 'warning', title: 'Норм, но слабовато', message: `Сегодня ${money(todayIncome)}, а надо ${money(dailyTarget)}. Газуй.` };
+        return { tone: 'danger', title: 'Сегодня тишина', message: `Пока 0 ₸ из ${money(dailyTarget)}. Где движ?` };
+      }
+
+      function money(value) {
+        return new Intl.NumberFormat('ru-KZ', { style: 'currency', currency: 'KZT', maximumFractionDigits: 0 }).format(Number(value || 0));
+      }
+
+      function formatDate(value) {
+        return new Intl.DateTimeFormat('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }).format(new Date(value));
+      }
+
+      function daysBetween(start, end) {
+        return Math.max(0, Math.ceil((end.getTime() - start.getTime()) / 86400000));
+      }
+
+      function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+      }
+
+      function escapeAttr(value) {
+        return escapeHtml(value).replace(/"/g, '&quot;');
+      }
+    </script>
+  </body>
+</html>
